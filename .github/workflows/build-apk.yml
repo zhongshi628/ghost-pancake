@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android Release APK
 
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Apply custom app icon
+      - name: Apply custom app icon & portrait orientation
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
           python3 - <<'PY'
@@ -57,23 +57,74 @@ jobs:
               os.makedirs(d, exist_ok=True)
               for name in ('ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png'):
                   subprocess.run(['convert', 'icon-512.png', '-resize', f'{px}x{px}', os.path.join(d, name)], check=True)
+
+          # Lock portrait orientation cleanly in AndroidManifest.xml
+          manifest = 'android/app/src/main/AndroidManifest.xml'
+          txt = open(manifest, encoding='utf-8').read()
+          if 'android:screenOrientation' not in txt:
+              txt = txt.replace('<activity', '<activity\n            android:screenOrientation="portrait"', 1)
+              open(manifest, 'w', encoding='utf-8').write(txt)
           PY
 
-      - name: Build Android APK
+      - name: Configure Release Signing & Version 3.1.0
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release.p12
+          python3 - <<'PY'
+          import os, re
+          gradle_path = 'android/app/build.gradle'
+          txt = open(gradle_path, encoding='utf-8').read()
+          txt = re.sub(r'versionCode\s+\d+', 'versionCode 310', txt)
+          txt = re.sub(r'versionName\s+"[^"]+"', 'versionName "3.1.0"', txt)
+
+          signing_block = """
+              signingConfigs {
+                  release {
+                      storeFile file("release.p12")
+                      storeType "PKCS12"
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASS")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASS")
+                      v1SigningEnabled true
+                      v2SigningEnabled true
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                      debuggable false
+                      minifyEnabled false
+          """
+          txt = re.sub(r'buildTypes\s*\{\s*release\s*\{\s*minifyEnabled\s+false', signing_block, txt, count=1)
+          open(gradle_path, 'w', encoding='utf-8').write(txt)
+          PY
+
+      - name: Build & Verify Signed Release APK
         working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../ghost-pancake-android.apk
+          ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../ghost-pancake-release.apk
+          cp app/build/outputs/apk/release/app-release.apk ../ghost-pancake-android.apk
+          APKSIGNER="$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -name apksigner | sort -V | tail -n 1)"
+          "$APKSIGNER" verify --verbose ../ghost-pancake-release.apk
 
-      - name: Publish APK to GitHub Release
+      - name: Publish Release APK to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view apk-latest >/dev/null 2>&1; then
-            gh release upload apk-latest ghost-pancake-android.apk --clobber
+            gh release upload apk-latest ghost-pancake-release.apk ghost-pancake-android.apk --clobber
           else
-            gh release create apk-latest ghost-pancake-android.apk \
-              --title "安卓独立安装包（APK）" \
-              --notes "《鬼门关合成煎饼摊》安卓 APK，离线可玩，支持好友挑战码比分！"
+            gh release create apk-latest ghost-pancake-release.apk ghost-pancake-android.apk \
+              --title "《鬼门关合成煎饼摊》v3.1.0 安卓正式签名包（TapTap 可直接上传）" \
+              --notes "包名：com.frio.ghostpancake | 版本：v3.1.0 (310) | Release 正式签名（V1+V2）"
           fi
