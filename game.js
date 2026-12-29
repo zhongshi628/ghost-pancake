@@ -41,22 +41,40 @@ function makeRng(seedStr) {
 }
 
 const ITEMS = {
-  p1: { id: 'p1', chain: 'p', lv: 1, name: '素面皮',     next: 'p2', price: 12 },
-  p2: { id: 'p2', chain: 'p', lv: 2, name: '加蛋葱油饼', next: 'p3', price: 28 },
-  p3: { id: 'p3', chain: 'p', lv: 3, name: '忘情辣煎饼', next: 'p4', price: 66 },
-  p4: { id: 'p4', chain: 'p', lv: 4, name: '至尊金箔卷', next: null, price: 150 },
-  s1: { id: 's1', chain: 's', lv: 1, name: '淡忘水',     next: 's2', price: 12 },
-  s2: { id: 's2', chain: 's', lv: 2, name: '孟婆汤',     next: 's3', price: 28 },
-  s3: { id: 's3', chain: 's', lv: 3, name: '断情美式',   next: 's4', price: 66 },
-  s4: { id: 's4', chain: 's', lv: 4, name: 'VIP特调',    next: null, price: 150 },
+  // 煎饼合成链 (Lv.1 -> Lv.5)
+  p1: { id: 'p1', chain: 'p', lv: 1, name: '素面皮',     next: 'p2', price: 10 },
+  p2: { id: 'p2', chain: 'p', lv: 2, name: '加蛋葱油饼', next: 'p3', price: 24 },
+  p3: { id: 'p3', chain: 'p', lv: 3, name: '忘情辣煎饼', next: 'p4', price: 56 },
+  p4: { id: 'p4', chain: 'p', lv: 4, name: '至尊金箔卷', next: 'p5', price: 130 },
+  p5: { id: 'p5', chain: 'p', lv: 5, name: '满汉鬼王饼', next: null, price: 280 },
+  // 孟婆汤合成链 (Lv.1 -> Lv.5)
+  s1: { id: 's1', chain: 's', lv: 1, name: '淡忘水',     next: 's2', price: 10 },
+  s2: { id: 's2', chain: 's', lv: 2, name: '孟婆汤',     next: 's3', price: 24 },
+  s3: { id: 's3', chain: 's', lv: 3, name: '断情美式',   next: 's4', price: 56 },
+  s4: { id: 's4', chain: 's', lv: 4, name: 'VIP特调',    next: 's5', price: 130 },
+  s5: { id: 's5', chain: 's', lv: 5, name: '轮回琼浆露', next: null, price: 280 },
+  // 阴间烧烤链 (Lv.1 -> Lv.5，第2关及联机解锁)
+  k1: { id: 'k1', chain: 'k', lv: 1, name: '素面筋',     next: 'k2', price: 12 },
+  k2: { id: 'k2', chain: 'k', lv: 2, name: '焦香五花串', next: 'k3', price: 28 },
+  k3: { id: 'k3', chain: 'k', lv: 3, name: '秘制大腰子', next: 'k4', price: 66 },
+  k4: { id: 'k4', chain: 'k', lv: 4, name: '鬼火炙龙虾', next: 'k5', price: 150 },
+  k5: { id: 'k5', chain: 'k', lv: 5, name: '地府烤全羊', next: null, price: 320 },
 };
 
+const CHAINS = {
+  p: ['p1', 'p2', 'p3', 'p4', 'p5'],
+  s: ['s1', 's2', 's3', 's4', 's5'],
+  k: ['k1', 'k2', 'k3', 'k4', 'k5'],
+};
+
+// 难度从小到大、来客从慢到快、菜品从2链Lv.2逐步解锁到3链Lv.5！
 const STAGES = [
-  { id: 1, title: '第1关 · 奈何桥头试摆摊', desc: 'Lv.1-2入门 · 熟悉拖合与上菜', duration: 55, target: 100, star2: 165, star3: 230, maxLv: 2, impGap: 20, vipChance: 0.12 },
-  { id: 2, title: '第2关 · 社畜午夜大排档', desc: '解锁Lv.3大菜 · 加班卷王频出', duration: 60, target: 200, star2: 310, star3: 420, maxLv: 3, impGap: 16, vipChance: 0.16 },
-  { id: 3, title: '第3关 · 逃单小鬼闹夜市', desc: '小鬼双倍骚扰 · 桃木拍高赏金', duration: 60, target: 300, star2: 440, star3: 580, maxLv: 3, impGap: 10, vipChance: 0.18, impBonus: 45 },
-  { id: 4, title: '第4关 · 判官微服私访夜', desc: '解锁Lv.4顶配 · 判官双倍赏金', duration: 65, target: 420, star2: 600, star3: 800, maxLv: 4, impGap: 13, vipChance: 0.30 },
-  { id: 5, title: '第5关 · 夜市厨神争霸赛', desc: '全员狂欢终极夜 · 冲刺全服榜', duration: 75, target: 620, star2: 880, star3: 1150, maxLv: 4, impGap: 11, vipChance: 0.34 },
+  { id: 1, title: '第1关 · 奈何桥头试摆摊', desc: '慢节奏入门 · 饼/汤 Lv.1-2',    duration: 55, target: 90,  star2: 150, star3: 210, chains: ['p','s'],     maxLv: 2, spawnSlow: 6.8, spawnFast: 4.8, patienceBase: 30, impGap: 26, vipChance: 0.10 },
+  { id: 2, title: '第2关 · 炭火初开烧烤摊', desc: '解锁烧烤链！菜品 Lv.1-3',      duration: 60, target: 180, star2: 280, star3: 390, chains: ['p','s','k'], maxLv: 3, spawnSlow: 5.8, spawnFast: 4.0, patienceBase: 26, impGap: 20, vipChance: 0.14 },
+  { id: 3, title: '第3关 · 社畜午夜大排档', desc: '三链提速 · 高频 Lv.3 大菜',    duration: 65, target: 300, star2: 450, star3: 620, chains: ['p','s','k'], maxLv: 3, spawnSlow: 5.0, spawnFast: 3.3, patienceBase: 23, impGap: 14, vipChance: 0.18 },
+  { id: 4, title: '第4关 · 逃单小鬼闹夜市', desc: '解锁Lv.4顶配 · 小鬼高频突袭',  duration: 65, target: 460, star2: 680, star3: 920, chains: ['p','s','k'], maxLv: 4, spawnSlow: 4.4, spawnFast: 2.8, patienceBase: 20, impGap: 10, vipChance: 0.22, impBonus: 45 },
+  { id: 5, title: '第5关 · 判官夜宴满汉席', desc: '解锁Lv.5传说料理 · 判官双倍赏', duration: 70, target: 680, star2: 980, star3: 1350,chains: ['p','s','k'], maxLv: 5, spawnSlow: 3.9, spawnFast: 2.4, patienceBase: 18, impGap: 9,  vipChance: 0.30 },
+  { id: 6, title: '第6关 · 鬼门关厨神无双', desc: '15道全菜系 · 极速狂欢冲榜',    duration: 75, target: 950, star2: 1400,star3: 1900,chains: ['p','s','k'], maxLv: 5, spawnSlow: 3.3, spawnFast: 2.0, patienceBase: 16, impGap: 8,  vipChance: 0.35 },
 ];
 
 const CUSTOMER_TYPES = [
@@ -92,10 +110,16 @@ const LAYOUT = {
   slotStartX: 20,
   slotStartY: 193,
 
-  btnPancake: { x: 8,   y: 342, w: 88, h: 36 },
-  btnSoup:    { x: 100, y: 342, w: 88, h: 36 },
-  btnTrash:   { x: 192, y: 342, w: 40, h: 36 },
+  btnPancake: { x: 8,   y: 342, w: 61, h: 36 },
+  btnSoup:    { x: 72,  y: 342, w: 61, h: 36 },
+  btnSkewer:  { x: 136, y: 342, w: 61, h: 36 },
+  btnTrash:   { x: 200, y: 342, w: 32, h: 36 },
   recipeBar:  { x: 8,   y: 382, w: 224, h: 38 },
+  recipeTabs: [
+    { chain: 'p', label: '饼', x: 13, y: 387, w: 18, h: 9 },
+    { chain: 's', label: '汤', x: 13, y: 397, w: 18, h: 9 },
+    { chain: 'k', label: '串', x: 13, y: 407, w: 18, h: 9 },
+  ],
   muteBtn:    { x: 214, y: 4,   w: 20, h: 16 },
   tauntBtn:   { x: 186, y: 4,   w: 25, h: 16 },
   skipTutBtn: { x: 188, y: 180, w: 40, h: 12 },
@@ -143,6 +167,8 @@ const state = {
 
   // Interactive Tutorial state
   tutorial: { active: false, step: 0 }, // 0=spawn, 1=merge, 2=serve, 3=bonk
+  recipeChain: 'p', // 'p' | 's' | 'k' shown in 5-tier recipe strip
+  rushAnnounced: false,
 
   // Grid & Customers
   grid: Array(9).fill(null),
@@ -418,16 +444,18 @@ function startStage(stageNum, fromTutorial = false) {
   state.customers = [null, null, null];
   state.selectedSlot = -1;
   state.drag = null;
-  state.spawnTimer = 0.6;
+  state.spawnTimer = 1.2;
   state.impCooldown = stg.impGap;
   state.lastRankInfo = null;
+  state.rushAnnounced = false;
+  state.recipeChain = stg.chains.includes('k') && stageNum === 2 ? 'k' : 'p';
 
   state.grid[0] = { id: 'p1', bounce: 1 };
   state.grid[1] = { id: 'p1', bounce: 1 };
-  state.grid[3] = { id: 's1', bounce: 1 };
+  state.grid[3] = { id: stg.chains.includes('k') ? 'k1' : 's1', bounce: 1 };
   spawnCustomer(1);
   setBanner(fromTutorial
-    ? '教学完成送+30功德！冲刺第1关目标 100 功德！'
+    ? '教学完成送+30功德！冲刺第1关目标 90 功德！'
     : `${stg.title} · 目标 ${stg.target} 功德！`, 3.5);
   sfx.click();
 }
@@ -451,9 +479,11 @@ function startPvpMatch({ roomCode, seed, rivalName, isAiRival, durationSec = 75 
   state.customers = [null, null, null];
   state.selectedSlot = -1;
   state.drag = null;
-  state.spawnTimer = 0.7;
-  state.impCooldown = 16;
+  state.spawnTimer = 1.2;
+  state.impCooldown = 20;
   state.lastRankInfo = null;
+  state.rushAnnounced = false;
+  state.recipeChain = 'p';
 
   state.pvp = {
     roomCode: roomCode || 'AI01',
@@ -507,30 +537,44 @@ function receiveSabotage(fromName, power = 1, dish = '大菜') {
 
 function triggerPvpSabotage(lv, dishName) {
   if (state.playMode !== 'pvp' || lv < 3) return;
-  const power = lv >= 4 ? 2 : 1;
+  const power = lv >= 5 ? 3 : lv >= 4 ? 2 : 1;
   state.pvp.sentImps += power;
-  spawnBurst(120, 44, PAL.barnBright, 14);
-  addFloat(`派${power}只小鬼坑对手!`, 120, 148, PAL.wheatLight);
-  setBanner(`互坑成功！已用「${dishName}」向对手派送 ${power} 只小鬼！`, 2.6);
+  spawnBurst(120, 44, PAL.barnBright, lv >= 5 ? 24 : 14);
+  addFloat(lv >= 5 ? '传说狂潮! 派3只小鬼!' : `派${power}只小鬼坑对手!`, 120, 148, PAL.wheatLight);
+  setBanner(`互坑暴击！用「${dishName}」向对手派送 ${power} 只小鬼！`, 2.8);
   if (!state.pvp.isAiRival) {
     net.sendSabotage(power, dishName);
   } else {
-    // Slow down AI rival briefly when sabotaged!
     state.pvp.aiTimer += power * 2.5;
   }
 }
 
+// 局内动态进度 progress: 0.0 (开局慢热) -> 1.0 (终盘极速高峰)
+function matchProgress() {
+  return Math.max(0, Math.min(1, 1 - state.timeLeft / Math.max(1, state.maxTime)));
+}
+
+function isSkewerUnlocked() {
+  return state.playMode === 'pvp' || currentStage().chains.includes('k');
+}
+
 function pickOrderItem() {
+  const prog = matchProgress();
+  const chains = state.playMode === 'pvp' ? ['p', 's', 'k'] : currentStage().chains;
+  const prefix = chains[Math.floor(state.rng() * chains.length)];
+  const stageMax = state.playMode === 'pvp' ? 5 : currentStage().maxLv;
+  // 局内菜品阶数也由浅入深：前35%偏低阶，中后段逐步放开到最高阶！
+  const dynMax = prog < 0.32 ? Math.min(stageMax, 2) : prog < 0.65 ? Math.min(stageMax, Math.max(2, stageMax - 1)) : stageMax;
   const r = state.rng();
-  const prefix = state.rng() > 0.52 ? 's' : 'p';
-  const maxLv = state.playMode === 'pvp' ? 4 : currentStage().maxLv;
   let lv = 1;
-  if (maxLv <= 2) {
-    lv = r < 0.38 ? 1 : 2;
-  } else if (maxLv === 3) {
-    lv = r < 0.20 ? 1 : r < 0.65 ? 2 : 3;
+  if (dynMax <= 2) {
+    lv = r < (0.55 - prog * 0.25) ? 1 : 2;
+  } else if (dynMax === 3) {
+    lv = r < 0.22 ? 1 : r < 0.68 ? 2 : 3;
+  } else if (dynMax === 4) {
+    lv = r < 0.14 ? 1 : r < 0.48 ? 2 : r < 0.82 ? 3 : 4;
   } else {
-    lv = r < 0.14 ? 1 : r < 0.50 ? 2 : r < 0.84 ? 3 : 4;
+    lv = r < 0.10 ? 1 : r < 0.36 ? 2 : r < 0.66 ? 3 : r < 0.88 ? 4 : 5;
   }
   return `${prefix}${lv}`;
 }
@@ -544,13 +588,15 @@ function spawnCustomer(forceSlot = -1, forceImp = false) {
     : emptySlots[Math.floor(state.rng() * emptySlots.length)];
 
   if (forceImp) {
+    const prog = matchProgress();
+    const impPatience = Math.max(7.2, 10.5 - prog * 2.5);
     state.customers[idx] = {
       type: 'imp',
       name: '霸王餐小鬼',
       isImp: true,
       want: null,
-      patience: 9.5,
-      maxPatience: 9.5,
+      patience: impPatience,
+      maxPatience: impPatience,
       enterY: 16,
     };
     if (!state.tutorial.active) {
@@ -560,14 +606,18 @@ function spawnCustomer(forceSlot = -1, forceImp = false) {
     return;
   }
 
-  const rush = state.timeLeft <= 15;
-  const baseVip = state.playMode === 'pvp' ? 0.22 : currentStage().vipChance;
-  const pool = state.rng() < baseVip + (rush ? 0.1 : 0)
+  const prog = matchProgress();
+  const rush = prog >= 0.75;
+  const baseVip = state.playMode === 'pvp' ? 0.20 : currentStage().vipChance;
+  const pool = state.rng() < baseVip + (rush ? 0.14 : 0)
     ? CUSTOMER_TYPES[3]
     : CUSTOMER_TYPES[Math.floor(state.rng() * 3)];
   const want = pickOrderItem();
   const lv = ITEMS[want].lv;
-  const basePatience = (18 + lv * 5.2) * (1 + state.upgrades.incense * 0.25);
+  const stageBase = state.playMode === 'pvp' ? 22 : currentStage().patienceBase;
+  // 开局宽裕(1.15x) -> 终盘紧绷(0.84x)，高级菜给额外合成时间
+  const paceFactor = 1.15 - prog * 0.31;
+  const basePatience = (stageBase * paceFactor + lv * 4.5) * (1 + state.upgrades.incense * 0.25);
 
   state.customers[idx] = {
     type: pool.key,
@@ -583,6 +633,11 @@ function spawnCustomer(forceSlot = -1, forceImp = false) {
 
 function spawnIngredient(chain) {
   if (state.tutorial.active && state.tutorial.step !== 0) return;
+  if (chain === 'k' && !isSkewerUnlocked()) {
+    setBanner('烧烤炭火炉将在第 2 关解锁（1V1联机可直接用）！', 2.2);
+    sfx.fail();
+    return;
+  }
   const empty = state.grid.findIndex((g) => !g);
   if (empty === -1) {
     setBanner('灶台满啦！先合成升级或点右边木桶倒掉', 2);
@@ -590,12 +645,14 @@ function spawnIngredient(chain) {
     state.shake = 4;
     return;
   }
+  state.recipeChain = chain;
   const boostChance = state.tutorial.active ? 0 : state.upgrades.fire * 0.25;
   const lv = state.rng() < boostChance ? 2 : 1;
   const id = `${chain}${lv}`;
   state.grid[empty] = { id, bounce: 1 };
   const rect = slotRect(empty);
-  spawnBurst(rect.x + rect.w / 2, rect.y + rect.h / 2, chain === 'p' ? PAL.wheatLight : PAL.tealLight, 6);
+  const burstCol = chain === 'p' ? PAL.wheatLight : chain === 's' ? PAL.tealLight : PAL.barnBright;
+  spawnBurst(rect.x + rect.w / 2, rect.y + rect.h / 2, burstCol, 6);
   sfx.cook();
   if (lv === 2) addFloat('猛火Lv.2!', rect.x + rect.w / 2, rect.y + 4, PAL.wheatLight);
 
@@ -625,6 +682,7 @@ function tryMerge(fromIdx, toIdx) {
     state.selectedSlot = toIdx;
     const rect = slotRect(toIdx);
     const info = ITEMS[nextId];
+    state.recipeChain = info.chain;
     spawnBurst(rect.x + rect.w / 2, rect.y + rect.h / 2, PAL.wheatLight, 14);
     addFloat(`合成 ${info.name}!`, rect.x + rect.w / 2, rect.y + 6, PAL.wheatCream);
     setBanner(`合成成功！升级为 Lv.${info.lv}「${info.name}」`, 2.2);
@@ -667,7 +725,8 @@ function tryServeCustomer(slotIdx, custIdx) {
   }
   const info = ITEMS[item.id];
   state.combo += 1;
-  const mult = (cust.vip ? 2 : 1) * (1 + state.upgrades.cilantro * 0.3) * (1 + Math.min(0.5, (state.combo - 1) * 0.1));
+  const rushBonus = matchProgress() >= 0.75 ? 1.2 : 1.0;
+  const mult = (cust.vip ? 2 : 1) * rushBonus * (1 + state.upgrades.cilantro * 0.3) * (1 + Math.min(0.5, (state.combo - 1) * 0.1));
   const reward = Math.round(info.price * mult);
   state.gold += reward;
   state.stageGold += reward;
@@ -908,7 +967,7 @@ function update(dt) {
   }
   if (state.tutorial.active) return; // Freeze timer & random spawns during tutorial
 
-  // Countdown
+  // Countdown + Smooth Slow-to-Fast Pacing Curve
   state.timeLeft -= dt;
   if (state.timeLeft <= 0) {
     state.timeLeft = 0;
@@ -917,19 +976,28 @@ function update(dt) {
     return;
   }
 
-  // PVP AI Rival simulation (when practicing against Night Market Rival NPC)
+  const prog = matchProgress();
+  const rush = prog >= 0.75;
+  if (rush && !state.rushAnnounced) {
+    state.rushAnnounced = true;
+    addFloat('夜市高峰! 加速+20%赏!', 120, 96, PAL.wheatLight);
+    setBanner('夜市灯火高峰来临！来客提速，全单额外+20%小费！', 3.2);
+    sfx.nightClear();
+  }
+
+  // PVP AI Rival simulation (accelerates slowly from opening to finale too!)
   if (state.playMode === 'pvp' && state.pvp.isAiRival) {
     state.pvp.aiTimer -= dt;
     if (state.pvp.aiTimer <= 0) {
-      const gain = [14, 28, 32, 66][Math.floor(Math.random() * 4)];
+      const gain = prog < 0.4 ? [12, 24][Math.floor(Math.random() * 2)] : [24, 56, 66][Math.floor(Math.random() * 3)];
       state.pvp.rivalScore += gain;
       state.pvp.rivalServed += 1;
-      state.pvp.aiTimer = 3.2 + Math.random() * 2.8;
+      state.pvp.aiTimer = (4.4 - prog * 1.8) + Math.random() * 2.0;
     }
     state.pvp.aiSabotageTimer -= dt;
     if (state.pvp.aiSabotageTimer <= 0) {
-      receiveSabotage(state.pvp.rivalName, 1, '忘情辣煎饼');
-      state.pvp.aiSabotageTimer = 17 + Math.random() * 8;
+      receiveSabotage(state.pvp.rivalName, prog > 0.75 ? 2 : 1, prog > 0.75 ? '鬼火炙龙虾' : '秘制大腰子');
+      state.pvp.aiSabotageTimer = Math.max(11, 20 - prog * 6) + Math.random() * 5;
     }
   }
 
@@ -942,21 +1010,23 @@ function update(dt) {
     }
   }
 
-  // Spawn customers
-  const rush = state.timeLeft <= 15;
+  // Spawn customers: Smoothly interpolate from spawnSlow (opening) -> spawnFast (finale)!
   state.spawnTimer -= dt;
   const activeCount = state.customers.filter(Boolean).length;
   if (state.spawnTimer <= 0 && activeCount < 3) {
     spawnCustomer();
-    const baseGap = state.playMode === 'pvp' ? 3.5 : Math.max(2.6, 5.2 - state.stageId * 0.45);
-    state.spawnTimer = rush ? baseGap * 0.68 : baseGap;
+    const slowGap = state.playMode === 'pvp' ? 5.2 : currentStage().spawnSlow;
+    const fastGap = state.playMode === 'pvp' ? 2.4 : currentStage().spawnFast;
+    const curGap = slowGap + (fastGap - slowGap) * prog;
+    state.spawnTimer = rush ? curGap * 0.82 : curGap;
   }
 
-  // Spawn periodic wild imps (in stage mode, or occasionally in PVP)
+  // Spawn periodic wild imps (rarer at opening, faster late-stage)
   state.impCooldown -= dt;
   if (state.impCooldown <= 0 && activeCount < 3 && !state.customers.some((c) => c && c.isImp)) {
     spawnCustomer(-1, true);
-    state.impCooldown = state.playMode === 'pvp' ? 18 : currentStage().impGap;
+    const baseImp = state.playMode === 'pvp' ? 20 : currentStage().impGap;
+    state.impCooldown = Math.max(6.5, baseImp * (1.2 - prog * 0.42));
   }
 
   // Customer patience decay
@@ -1260,22 +1330,27 @@ function drawTimberWall() {
 function drawRecipeStripPixel() {
   const rb = LAYOUT.recipeBar;
   drawWoodBox(px, rb.x, rb.y, rb.w, rb.h, PAL.parchment);
-  ['p1', 'p2', 'p3', 'p4'].forEach((id, idx) => {
-    const sx = rb.x + 30 + idx * 54;
-    px.drawImage(FOOD_SPRITES[id], 0, 0, 18, 18, sx, rb.y + 4, 14, 14);
-    if (idx < 3) {
-      px.fillStyle = PAL.woodMid;
-      px.fillRect(sx + 22, rb.y + 10, 10, 2);
-      px.fillRect(sx + 30, rb.y + 9, 2, 4);
-    }
+
+  // Left 3 clickable mini chain tabs [饼][汤][串]
+  LAYOUT.recipeTabs.forEach((t) => {
+    const active = state.recipeChain === t.chain;
+    px.fillStyle = PAL.ink;
+    px.fillRect(t.x, t.y, t.w, t.h);
+    px.fillStyle = active
+      ? (t.chain === 'p' ? PAL.wheatGold : t.chain === 's' ? PAL.teal : PAL.barnRed)
+      : PAL.parchMid;
+    px.fillRect(t.x + 1, t.y + 1, t.w - 2, t.h - 2);
   });
-  ['s1', 's2', 's3', 's4'].forEach((id, idx) => {
-    const sx = rb.x + 30 + idx * 54;
-    px.drawImage(FOOD_SPRITES[id], 0, 0, 18, 18, sx, rb.y + 19, 14, 14);
-    if (idx < 3) {
-      px.fillStyle = PAL.tealDark;
-      px.fillRect(sx + 22, rb.y + 25, 10, 2);
-      px.fillRect(sx + 30, rb.y + 24, 2, 4);
+
+  // 5-tier horizontal sprite chain (Lv.1 -> Lv.5) for active chain!
+  const list = CHAINS[state.recipeChain] || CHAINS.p;
+  list.forEach((id, idx) => {
+    const sx = 37 + idx * 39;
+    px.drawImage(FOOD_SPRITES[id], 0, 0, 18, 18, sx, rb.y + 7, 18, 18);
+    if (idx < 4) {
+      px.fillStyle = state.recipeChain === 's' ? PAL.tealDark : state.recipeChain === 'k' ? PAL.barnRed : PAL.woodMid;
+      px.fillRect(sx + 21, rb.y + 15, 11, 2);
+      px.fillRect(sx + 30, rb.y + 14, 2, 4);
     }
   });
 }
@@ -1309,9 +1384,9 @@ function drawGriddleAndControlsPixel() {
 
       for (let s = 0; s < info.lv; s++) {
         px.fillStyle = PAL.ink;
-        px.fillRect(r.x + r.w - 6 - s * 5, r.y + 3, 4, 4);
-        px.fillStyle = info.lv === 4 ? PAL.wheatCream : PAL.wheatGold;
-        px.fillRect(r.x + r.w - 5 - s * 5, r.y + 4, 2, 2);
+        px.fillRect(r.x + r.w - 6 - s * 4, r.y + 3, 4, 4);
+        px.fillStyle = info.lv >= 5 ? PAL.barnBright : info.lv === 4 ? PAL.wheatCream : PAL.wheatGold;
+        px.fillRect(r.x + r.w - 5 - s * 4, r.y + 4, 2, 2);
       }
     }
   }
@@ -1323,15 +1398,20 @@ function drawGriddleAndControlsPixel() {
 
   const bp = LAYOUT.btnPancake;
   drawWoodBtn(px, bp.x, bp.y, bp.w, bp.h, 'gold', state.pressedBtn === 'p');
-  px.drawImage(UI_SPRITES.ladle, bp.x + 6, bp.y + 12 + (state.pressedBtn === 'p' ? 1 : 0));
+  px.drawImage(UI_SPRITES.ladle, bp.x + 3, bp.y + 12 + (state.pressedBtn === 'p' ? 1 : 0));
 
   const bs = LAYOUT.btnSoup;
   drawWoodBtn(px, bs.x, bs.y, bs.w, bs.h, 'teal', state.pressedBtn === 's');
-  px.drawImage(UI_SPRITES.soupLadle, bs.x + 6, bs.y + 12 + (state.pressedBtn === 's' ? 1 : 0));
+  px.drawImage(UI_SPRITES.soupLadle, bs.x + 3, bs.y + 12 + (state.pressedBtn === 's' ? 1 : 0));
+
+  const bk = LAYOUT.btnSkewer;
+  const kUnlocked = isSkewerUnlocked();
+  drawWoodBtn(px, bk.x, bk.y, bk.w, bk.h, kUnlocked ? 'red' : 'wood', state.pressedBtn === 'k');
+  px.drawImage(kUnlocked ? UI_SPRITES.skewerIcon : UI_SPRITES.lock, bk.x + 4, bk.y + 12 + (state.pressedBtn === 'k' ? 1 : 0));
 
   const bt = LAYOUT.btnTrash;
-  drawWoodBtn(px, bt.x, bt.y, bt.w, bt.h, 'red', state.pressedBtn === 'trash');
-  px.drawImage(UI_SPRITES.trash, bt.x + 15, bt.y + 7 + (state.pressedBtn === 'trash' ? 1 : 0));
+  drawWoodBtn(px, bt.x, bt.y, bt.w, bt.h, 'wood', state.pressedBtn === 'trash');
+  px.drawImage(UI_SPRITES.trash, bt.x + 11, bt.y + 7 + (state.pressedBtn === 'trash' ? 1 : 0));
 
   drawRecipeStripPixel();
 
@@ -1388,7 +1468,7 @@ const TITLE_UI = {
 };
 
 const STAGES_UI = {
-  cards: STAGES.map((_, i) => ({ x: 18, y: 92 + i * 52, w: 204, h: 46 })),
+  cards: STAGES.map((_, i) => ({ x: 18, y: 84 + i * 45, w: 204, h: 41 })),
   backBtn: { x: 64, y: 360, w: 112, h: 30 },
 };
 
@@ -1472,10 +1552,10 @@ function drawStagesPixel() {
     drawWoodBtn(px, c.x, c.y, c.w, c.h, unlocked ? 'wood' : 'red', state.pressedBtn === `stg${i}`);
     const stars = state.stageStars[stg.id] || 0;
     if (!unlocked) {
-      px.drawImage(UI_SPRITES.lock, c.x + c.w - 18, c.y + 18);
+      px.drawImage(UI_SPRITES.lock, c.x + c.w - 18, c.y + 15);
     } else {
       for (let s = 0; s < 3; s++) {
-        px.drawImage(s < stars ? UI_SPRITES.starBig : UI_SPRITES.starDim, c.x + c.w - 36 + s * 10, c.y + 18);
+        px.drawImage(s < stars ? UI_SPRITES.starBig : UI_SPRITES.starDim, c.x + c.w - 36 + s * 10, c.y + 15);
       }
     }
   });
@@ -1626,15 +1706,29 @@ function renderTextLayer() {
 
     const dyP = state.pressedBtn === 'p' ? 1 : 0;
     const dyS = state.pressedBtn === 's' ? 1 : 0;
+    const dyK = state.pressedBtn === 'k' ? 1 : 0;
     const dyT = state.pressedBtn === 'trash' ? 1 : 0;
-    drawText('摊面饼', LAYOUT.btnPancake.x + 54, LAYOUT.btnPancake.y + 13 + dyP, 26, PAL.ink, 'center');
-    drawText('Lv.1 素皮', LAYOUT.btnPancake.x + 54, LAYOUT.btnPancake.y + 26 + dyP, 16, PAL.woodDark, 'center');
-    drawText('熬忘情水', LAYOUT.btnSoup.x + 54, LAYOUT.btnSoup.y + 13 + dyS, 24, PAL.white, 'center', PAL.harborDeep);
-    drawText('Lv.1 汤底', LAYOUT.btnSoup.x + 54, LAYOUT.btnSoup.y + 26 + dyS, 16, PAL.wheatCream, 'center');
-    drawText('倒掉', LAYOUT.btnTrash.x + 20, LAYOUT.btnTrash.y + 25 + dyT, 18, PAL.wheatCream, 'center', PAL.ink);
+    drawText('摊面饼', LAYOUT.btnPancake.x + 38, LAYOUT.btnPancake.y + 13 + dyP, 22, PAL.ink, 'center');
+    drawText('素面皮', LAYOUT.btnPancake.x + 38, LAYOUT.btnPancake.y + 26 + dyP, 15, PAL.woodDark, 'center');
 
-    drawText('饼', LAYOUT.recipeBar.x + 16, LAYOUT.recipeBar.y + 11, 20, PAL.barnRed, 'center');
-    drawText('汤', LAYOUT.recipeBar.x + 16, LAYOUT.recipeBar.y + 26, 20, PAL.tealDark, 'center');
+    drawText('熬忘情', LAYOUT.btnSoup.x + 38, LAYOUT.btnSoup.y + 13 + dyS, 22, PAL.white, 'center', PAL.harborDeep);
+    drawText('淡忘水', LAYOUT.btnSoup.x + 38, LAYOUT.btnSoup.y + 26 + dyS, 15, PAL.wheatCream, 'center');
+
+    const kUnlocked = isSkewerUnlocked();
+    drawText(kUnlocked ? '烤阴串' : '2关开', LAYOUT.btnSkewer.x + 38, LAYOUT.btnSkewer.y + 13 + dyK, 22, kUnlocked ? PAL.wheatCream : PAL.parchShadow, 'center', PAL.ink);
+    drawText(kUnlocked ? '素面筋' : '烧烤炉', LAYOUT.btnSkewer.x + 38, LAYOUT.btnSkewer.y + 26 + dyK, 15, PAL.parchment, 'center');
+
+    drawText('倒掉', LAYOUT.btnTrash.x + 16, LAYOUT.btnTrash.y + 25 + dyT, 16, PAL.wheatCream, 'center', PAL.ink);
+
+    // 5-tier recipe strip labels
+    LAYOUT.recipeTabs.forEach((t) => {
+      drawText(t.label, t.x + t.w / 2, t.y + t.h / 2, 16, state.recipeChain === t.chain ? PAL.white : PAL.woodDark, 'center');
+    });
+    const rList = CHAINS[state.recipeChain] || CHAINS.p;
+    rList.forEach((id, idx) => {
+      const sx = 37 + idx * 39 + 9;
+      drawText(`L${idx + 1}`, sx, LAYOUT.recipeBar.y + 30, 14, PAL.woodDark, 'center');
+    });
 
     for (const f of state.floats) {
       ctx.globalAlpha = Math.min(1, f.life / 18);
@@ -1644,21 +1738,25 @@ function renderTextLayer() {
   } else if (state.screen === 'title') {
     drawText(`摊主：${net.nickname}`, 20, 197, 20, PAL.woodDark, 'left');
     drawText('换名', TITLE_UI.nickBtn.x + 28, TITLE_UI.nickBtn.y + 9, 17, PAL.wheatCream, 'center', PAL.ink);
-    drawText('闯关模式（5大夜市关卡）', 130, 232, 24, PAL.ink, 'center', PAL.wheatLight);
+    drawText('闯关模式（6大夜市关卡）', 130, 232, 24, PAL.ink, 'center', PAL.wheatLight);
     drawText('1V1 联机互坑对战', 130, 274, 24, PAL.white, 'center', PAL.harborDeep);
     drawText('全服榜', 76, 314, 22, PAL.wheatCream, 'center', PAL.ink);
     drawText('新手教程', 180, 314, 21, PAL.wheatCream, 'center', PAL.ink);
     const totalStars = Object.values(state.stageStars).reduce((a, b) => a + b, 0);
-    drawText(`已集星：${totalStars}/15  ·  最高功德：${state.bestGold}`, 120, 354, 19, PAL.barnRed, 'center');
-    drawText('饼', LAYOUT.recipeBar.x + 16, LAYOUT.recipeBar.y + 11, 20, PAL.barnRed, 'center');
-    drawText('汤', LAYOUT.recipeBar.x + 16, LAYOUT.recipeBar.y + 26, 20, PAL.tealDark, 'center');
+    drawText(`已集星：${totalStars}/18  ·  3链15道菜`, 120, 354, 19, PAL.barnRed, 'center');
+    LAYOUT.recipeTabs.forEach((t) => {
+      drawText(t.label, t.x + t.w / 2, t.y + t.h / 2, 16, state.recipeChain === t.chain ? PAL.white : PAL.woodDark, 'center');
+    });
+    (CHAINS[state.recipeChain] || CHAINS.p).forEach((id, idx) => {
+      drawText(`L${idx + 1}`, 37 + idx * 39 + 9, LAYOUT.recipeBar.y + 30, 14, PAL.woodDark, 'center');
+    });
   } else if (state.screen === 'stages') {
-    drawText('选择夜市关卡', 120, 72, 28, PAL.barnRed, 'center');
+    drawText('选择夜市关卡（慢→快）', 120, 68, 26, PAL.barnRed, 'center');
     STAGES_UI.cards.forEach((c, i) => {
       const stg = STAGES[i];
       const unlocked = stg.id <= state.unlockedStage;
-      drawText(stg.title, c.x + 10, c.y + 15, 20, unlocked ? PAL.wheatCream : PAL.parchShadow, 'left', PAL.ink);
-      drawText(`${stg.desc} · 目标${stg.target}`, c.x + 10, c.y + 32, 16, unlocked ? PAL.parchment : PAL.parchShadow, 'left', PAL.ink);
+      drawText(stg.title, c.x + 9, c.y + 13, 19, unlocked ? PAL.wheatCream : PAL.parchShadow, 'left', PAL.ink);
+      drawText(`${stg.desc} · 目标${stg.target}`, c.x + 9, c.y + 28, 15, unlocked ? PAL.parchment : PAL.parchShadow, 'left', PAL.ink);
     });
     drawText('返回主页', 120, 375, 24, PAL.ink, 'center');
   } else if (state.screen === 'lobby') {
@@ -1735,7 +1833,7 @@ function renderTextLayer() {
       drawText(lv >= 3 ? '已满' : `${cost}功德`, c.x + c.w - 8, c.y + 23, 19, lv >= 3 ? PAL.meadowLight : PAL.wheatLight, 'right', PAL.ink);
     });
 
-    const nextLabel = stg.id < STAGES.length ? `进入第 ${stg.id + 1} 关` : '再冲第 5 关';
+    const nextLabel = stg.id < STAGES.length ? `进入第 ${stg.id + 1} 关` : '再冲第 6 关';
     drawText(nextLabel, CLEAR_UI.nextBtn.x + 58, CLEAR_UI.nextBtn.y + 17, 23, PAL.ink, 'center');
     drawText('全服榜', CLEAR_UI.lbBtn.x + 39, CLEAR_UI.lbBtn.y + 17, 22, PAL.white, 'center', PAL.harborDeep);
   } else if (state.screen === 'pvpresult') {
@@ -1874,6 +1972,12 @@ canvas.addEventListener('pointerdown', async (e) => {
     } else if (hit(pt, TITLE_UI.tutBtn)) {
       state.pressedBtn = 'tut';
       startTutorial();
+    } else if (hit(pt, LAYOUT.recipeBar)) {
+      // Allow clicking recipe strip tabs on title screen too!
+      const hitTab = LAYOUT.recipeTabs.find((t) => hit(pt, t));
+      if (hitTab) state.recipeChain = hitTab.chain;
+      else state.recipeChain = state.recipeChain === 'p' ? 's' : state.recipeChain === 's' ? 'k' : 'p';
+      sfx.click();
     }
     return;
   }
@@ -2074,9 +2178,21 @@ canvas.addEventListener('pointerdown', async (e) => {
     spawnIngredient('s');
     return;
   }
+  if (hit(pt, LAYOUT.btnSkewer)) {
+    state.pressedBtn = 'k';
+    spawnIngredient('k');
+    return;
+  }
   if (hit(pt, LAYOUT.btnTrash)) {
     state.pressedBtn = 'trash';
     discardSelected();
+    return;
+  }
+  if (hit(pt, LAYOUT.recipeBar)) {
+    const hitTab = LAYOUT.recipeTabs.find((t) => hit(pt, t));
+    if (hitTab) state.recipeChain = hitTab.chain;
+    else state.recipeChain = state.recipeChain === 'p' ? 's' : state.recipeChain === 's' ? 'k' : 'p';
+    sfx.click();
     return;
   }
 

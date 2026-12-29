@@ -1,4 +1,4 @@
-const CACHE = 'ghost-pancake-pixel-v3';
+const CACHE = 'ghost-pancake-pixel-v4';
 const ASSETS = [
   './',
   './index.html',

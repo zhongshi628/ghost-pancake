@@ -216,6 +216,28 @@ export function initSprites() {
     '..................',
   ]);
 
+  // Lv.5 满汉鬼王饼 (Legendary triple-tier dragon-gold imperial pancake feast!)
+  FOOD_SPRITES.p5 = bake([
+    '.C...K..KK..K...C.',
+    '....KYYKCCKYYK....',
+    '....KYYYYYYYYK....',
+    '...KKGGGGGGGGKK...',
+    '..KCCYYYYYYYYCCK..',
+    '.KYYGXXGLLGXXGYYK.',
+    '.KGGYYYYCCYYYYGGK.',
+    '.KOOOGGGGGGGGOOOK.',
+    '..KKRRRRRRRRRRKK..',
+    '..KRGGGYYYYGGGRK..',
+    '..KRGYYCCCCYYGRK..',
+    '..KRRRRGGGGGRRRK..',
+    '.KKGGGGGGGGGGGGKK.',
+    '.KGGGGYYYYYYGGGGK.',
+    '..KOOOOOGGOOOOOK..',
+    '...KKKKKKKKKKKK...',
+    '..................',
+    '..................',
+  ]);
+
   // === MENGPO BREW CHAIN ===
   // Lv.1 淡忘水 (Rustic stoneware bowl with pale ghostly water)
   FOOD_SPRITES.s1 = bake([
@@ -301,6 +323,139 @@ export function initSprites() {
     '.....KKGGGGKK.....',
     '....KGGYYYYGGK....',
     '....KKKKKKKKKK....',
+    '..................',
+    '..................',
+  ]);
+
+  // Lv.5 轮回琼浆露 (Celestial lotus jade-gold gourd chalice with glowing souls)
+  FOOD_SPRITES.s5 = bake([
+    '.t....KKKKKK....Y.',
+    '.....KGGYYGGK.....',
+    '......KGGGGK......',
+    '....KKttWWttKK....',
+    '...KttTTCCGGttK...',
+    '..KtTTYYYYYYTTtK..',
+    '..KGGTTTTTTTTGGK..',
+    '...KKGGGGGGGGKK...',
+    '..KttTTCCCCGGttK..',
+    '.KttTTTTYYYYTTttK.',
+    '.KGGTTTTTTTTTTGGK.',
+    '.KGGYYYYGGGGYYGGK.',
+    '..KGGGGGOOOGGGGK..',
+    '...KKGGGGGGGGKK...',
+    '..KGGYYYYYYYYGGK..',
+    '..KKKKKKKKKKKKKK..',
+    '..................',
+    '..................',
+  ]);
+
+  // === UNDERWORLD BBQ SKEWER CHAIN (k1 - k5) ===
+  // Lv.1 素面筋 (Twisted pale gluten skewer on bamboo stick)
+  FOOD_SPRITES.k1 = bake([
+    '.............KK...',
+    '...........KKPPK..',
+    '..........KPPCCPK.',
+    '.........KPPpPPPK.',
+    '........KPPCCPPK..',
+    '.......KPPpPPPK...',
+    '......KPPCCPPK....',
+    '.....KPPpPPPK.....',
+    '....KPPCCPPK......',
+    '...KPPpPPPK.......',
+    '...KppppKK........',
+    '....KwwKK.........',
+    '...KwwK...........',
+    '..KwwK............',
+    '.KmmK.............',
+    '.KK...............',
+    '..................',
+    '..................',
+  ]);
+
+  // Lv.2 焦香五花串 (Sizzling Barn-Red glazed pork belly skewer with sesame)
+  FOOD_SPRITES.k2 = bake([
+    '.............KK...',
+    '...........KKRRK..',
+    '..........KRRrCRK.',
+    '.........KRrRRRRK.',
+    '........KKRRrRRK..',
+    '.......KRrCRRRK...',
+    '......KRRRRdRK....',
+    '.....KKRRrRRK.....',
+    '....KRRrCRRK......',
+    '...KRRRRddK.......',
+    '...KddddKK........',
+    '....KwwKK.........',
+    '...KwwK...........',
+    '..KwwK............',
+    '.KmmK.............',
+    '.KK...............',
+    '..................',
+    '..................',
+  ]);
+
+  // Lv.3 秘制大腰子 (Chunky smoky specialty skewer with crimson chili & scallions)
+  FOOD_SPRITES.k3 = bake([
+    '..........KKKK....',
+    '........KKRRRRKK..',
+    '.......KRRXXrRRRK.',
+    '......KRXXrYMRRRK.',
+    '.....KRRrRLMGRRRK.',
+    '....KRRrRRGGRRRdK.',
+    '...KRRXXRRRRRRddK.',
+    '...KRRRRrRRRRddK..',
+    '....KRRrRRRRddK...',
+    '....KddRRRRddK....',
+    '.....KKddddKK.....',
+    '......KwwKK.......',
+    '.....KwwK.........',
+    '....KwwK..........',
+    '...KmmK...........',
+    '...KK.............',
+    '..................',
+    '..................',
+  ]);
+
+  // Lv.4 鬼火炙龙虾 (Flaming crimson-gold grilled lobster tail on double skewers!)
+  FOOD_SPRITES.k4 = bake([
+    '..Y.....KKKKK..Y..',
+    '......KKXXXXXKK...',
+    '.....KXXYYXXXXXK..',
+    '....KXXYCCYXXXXXK.',
+    '...KKRXXXXXXRRRKK.',
+    '..KRRGGGGGGGGGRRK.',
+    '..KRXXYYYYYYXXRRK.',
+    '...KRRRRRRRRRRRK..',
+    '...KXXGGGGGGXXK...',
+    '....KRRRRRRRRK....',
+    '....KddRRRRddK....',
+    '...KwwKddddKwwK...',
+    '..KwwK..KK..KwwK..',
+    '.KmmK........KmmK.',
+    '.KK............KK.',
+    '..................',
+    '..................',
+    '..................',
+  ]);
+
+  // Lv.5 地府烤全羊 (Legendary golden sizzling roast feast platter with herbs & flames!)
+  FOOD_SPRITES.k5 = bake([
+    '..X...Y....Y...X..',
+    '.KYK..KK..KK..KYK.',
+    '....KKGGGGGGKK....',
+    '...KGGYYYYYYGGK...',
+    '..KGGYCCGGCCYGGK..',
+    '.KRRGGGGXXGGGGRRK.',
+    '.KRRRRGGGGGGGRRRK.',
+    '.KRRrRYYYYYYRrRRK.',
+    '.KddRRRRRRRRRRddK.',
+    '.KKLLRRRRRRRRLLKK.',
+    'KMMLLddddddddLLMMK',
+    'KGGGGGGGGGGGGGGGGK',
+    '.KGGYYYYYYYYYYGGK.',
+    '..KOOOOOGGOOOOOK..',
+    '...KKKKKKKKKKKK...',
+    '..................',
     '..................',
     '..................',
   ]);
@@ -662,6 +817,19 @@ export function initSprites() {
     'KTTTTTTTK...',
     '.KuuuuuK....',
     '..KKKK......',
+  ]);
+
+  UI_SPRITES.skewerIcon = bake([
+    '........KK..',
+    '.......KXXK.',
+    '......KXYYXK',
+    '.....KRRRRK.',
+    '....KXXrRK..',
+    '...KRRRRK...',
+    '..KddKK.....',
+    '..KwwK......',
+    '.KwwK.......',
+    '.KK.........',
   ]);
 
   UI_SPRITES.trash = bake([
