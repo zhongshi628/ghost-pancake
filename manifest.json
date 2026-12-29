@@ -1,0 +1,12 @@
+{
+  "name": "鬼门关合成煎饼摊",
+  "short_name": "鬼门关煎饼",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#13101c",
+  "theme_color": "#14111d",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
