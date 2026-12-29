@@ -6,7 +6,10 @@ on:
     paths:
       - 'index.html'
       - 'style.css'
-      - 'app.js'
+      - 'sprites.js'
+      - 'audio.js'
+      - 'net.js'
+      - 'game.js'
       - 'icon-512.png'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
@@ -35,7 +38,7 @@ jobs:
       - name: Prepare Capacitor Android project
         run: |
           mkdir -p www
-          cp index.html style.css app.js manifest.json sw.js icon-192.png icon-512.png www/
+          cp index.html style.css sprites.js audio.js net.js game.js manifest.json sw.js icon-192.png icon-512.png www/
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "鬼门关煎饼摊" "com.frio.ghostpancake" --web-dir www
