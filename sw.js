@@ -1,10 +1,11 @@
-const CACHE = 'ghost-pancake-pixel-v2';
+const CACHE = 'ghost-pancake-pixel-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './sprites.js',
   './audio.js',
+  './net.js',
   './game.js',
   './manifest.json',
   './icon-192.png',
@@ -23,5 +24,9 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/ws/')) {
+    return; // Never cache live API or WebSocket traffic
+  }
   e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
 });

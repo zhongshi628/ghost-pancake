@@ -699,6 +699,72 @@ export function initSprites() {
     '.YCY.',
     '..Y..',
   ]);
+
+  UI_SPRITES.starBig = bake([
+    '....K....',
+    '...KYK...',
+    'KKKYCYKKK',
+    'KYYYYYYYK',
+    '.KYYGYYK.',
+    '..KGGGK..',
+    '.KGK.KGK.',
+    '.KK...KK.',
+  ]);
+
+  UI_SPRITES.starDim = bake([
+    '....K....',
+    '...KsK...',
+    'KKKsssKKK',
+    'KsssssssK',
+    '.KssassK.',
+    '..KaaaK..',
+    '.KaK.KaK.',
+    '.KK...KK.',
+  ]);
+
+  UI_SPRITES.trophy = bake([
+    '.KKKKKKKK.',
+    'KGGYYYYGGK',
+    'KGYCYYGGGK',
+    '.KGGGGGGK.',
+    '..KGOOGK..',
+    '...KGGK...',
+    '..KGGGGK..',
+    '.KKKKKKKK.',
+  ]);
+
+  UI_SPRITES.swords = bake([
+    'KK......KK',
+    'KWWK..KWWK',
+    '.KWWKKWWK.',
+    '..KWWWWK..',
+    '..KWWWWK..',
+    '.KGGKKGGK.',
+    'KGGK..KGGK',
+    'KK......KK',
+  ]);
+
+  UI_SPRITES.arrowDown = bake([
+    '...KKKK...',
+    '...KYYK...',
+    '...KYYK...',
+    'KKKKYYKKKK',
+    'KYYYYYYYYK',
+    '.KYYYYYYK.',
+    '..KYYYYK..',
+    '...KYYK...',
+    '....KK....',
+  ]);
+
+  UI_SPRITES.lock = bake([
+    '..KKKK..',
+    '.Ki..iK.',
+    'KKKKKKKK',
+    'KiiGGiiK',
+    'KiiGGiiK',
+    'KiiiiiiK',
+    'KKKKKKKK',
+  ]);
 }
 
 // ============================================================================
