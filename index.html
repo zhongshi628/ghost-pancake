@@ -3,148 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#14111d" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="鬼门关煎饼摊" />
-  <title>鬼门关合成煎饼摊 · 抽象经营×魔性合成</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-512.png" />
-  <link rel="apple-touch-icon" href="./icon-512.png" />
-  <link rel="stylesheet" href="./style.css" />
+  <meta name="theme-color" content="#12223E" />
+  <title>鬼门关合成煎饼摊 · 16-Bit 像素夜市</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="lantern-bg" aria-hidden="true"></div>
-
-  <main class="game-shell">
-    <!-- 顶部营业状态栏 -->
-    <header class="hud-top">
-      <div class="hud-badge">
-        <span class="lbl">第 <strong id="dayNum">1</strong> 夜</span>
-        <span class="timer-pill" id="timerDisplay">60s</span>
-      </div>
-      <div class="hud-coin">
-        <span class="coin-dot" aria-hidden="true">功</span>
-        <strong id="coinDisplay">0</strong>
-        <span class="combo-tag hidden" id="comboTag">x1</span>
-      </div>
-      <div class="hud-right">
-        <div class="hearts" id="heartsDisplay" aria-label="摊位口碑生命"></div>
-        <button type="button" class="icon-btn" id="muteBtn" aria-label="声音开关">🔊</button>
-      </div>
-    </header>
-
-    <!-- 鬼门关牌坊 & 3 位抽象客人窗口 -->
-    <section class="gate-stage">
-      <div class="gate-plaque">
-        <span class="plaque-side">阴间夜市</span>
-        <span class="plaque-main">鬼 門 關 煎 餅 攤</span>
-        <span class="plaque-side" id="seedTag">种子 #888</span>
-      </div>
-      <div class="customer-row" id="customerRow"></div>
-    </section>
-
-    <!-- 中间提示条 -->
-    <div class="toast-bar" id="toastBar">
-      点下方炉灶出料 → 点两个相同料理合成高阶 → 点合成好的料理自动递单！
-    </div>
-
-    <!-- 3x3 灶台合成盘（经营 × 魔性合成核心区） -->
-    <section class="board-wrap">
-      <div class="board-head">
-        <span class="board-title">3×3 灶台合成盘（选中两个相同食材合成升级）</span>
-        <button type="button" class="trash-btn" id="trashBtn" title="丢弃当前选中的占格低级食材">🗑 丢弃选中</button>
-      </div>
-      <div class="merge-grid" id="mergeGrid"></div>
-    </section>
-
-    <!-- 底部双产料炉 + 一键自动合成辅助 -->
-    <section class="stove-dock">
-      <button type="button" class="stove-btn pancake" id="spawnPancakeBtn">
-        <span class="stove-icon">🫓</span>
-        <div class="stove-text">
-          <strong>摊面饼 (Lv.1)</strong>
-          <small id="pancakeSub">素面皮 → 合成煎饼链</small>
-        </div>
-      </button>
-      <button type="button" class="stove-btn soup" id="spawnSoupBtn">
-        <span class="stove-icon">🥣</span>
-        <div class="stove-text">
-          <strong>熬忘情水 (Lv.1)</strong>
-          <small id="soupSub">淡忘水 → 合成孟婆汤链</small>
-        </div>
-      </button>
-    </section>
-
-    <!-- 合成图鉴速览条 -->
-    <footer class="chain-legend">
-      <span><strong>煎饼链：</strong>🫓素皮 → 🥚加蛋饼 → 🌶忘情煎饼 → 👑至尊卷</span>
-      <span><strong>汤饮链：</strong>💧淡忘水 → 🥣孟婆汤 → 🧋断情美式 → ✨VIP特调</span>
-    </footer>
+  <main class="stage">
+    <canvas id="gameCanvas" aria-label="鬼门关合成煎饼摊 16-bit 像素游戏画布"></canvas>
   </main>
-
-  <!-- 开局大厅 / 好友种子挑战弹窗 -->
-  <div class="overlay" id="startOverlay">
-    <div class="modal">
-      <div class="gate-emblem">鬼門關</div>
-      <h1 class="modal-title">鬼门关合成煎饼摊</h1>
-      <p class="modal-sub">搞笑抽象经营 × 魔性合成！在鬼门关门口摊煎饼、熬孟婆汤、两两合成高阶料理，拿桃木拍暴打逃单小鬼！</p>
-
-      <div class="rule-box">
-        <div>1. 点底部炉灶出 <strong>Lv.1</strong> 原料落入 3×3 灶台</div>
-        <div>2. 依次点<strong>两个相同料理</strong>合成升级（最高 Lv.4 暴利！）</div>
-        <div>3. 选中客人想要的料理，<strong>再点一次或点客人</strong>秒出餐赚功德币</div>
-        <div>4. 遇到<strong>霸王餐小鬼</strong>狂点「桃木拍」拍飞爆小费！</div>
-      </div>
-
-      <div class="challenge-row">
-        <label class="seed-field">
-          <span>店长昵称</span>
-          <input type="text" id="playerName" maxlength="10" placeholder="如：鬼门关厨神" />
-        </label>
-        <label class="seed-field">
-          <span>好友同款挑战码</span>
-          <input type="text" id="seedInput" maxlength="6" placeholder="如 GM88" />
-        </label>
-      </div>
-
-      <button type="button" class="primary-btn" id="startGameBtn">🔥 开张营业（第 1 夜）</button>
-      <p class="best-line" id="bestScoreLine">历史最高单局：0 功德币</p>
-    </div>
-  </div>
-
-  <!-- 每日打烊 & 店铺升级弹窗 -->
-  <div class="overlay hidden" id="shopOverlay">
-    <div class="modal">
-      <h2 class="modal-title" id="shopTitle">第 1 夜打烊啦！</h2>
-      <p class="modal-sub" id="shopSummary"></p>
-
-      <div class="shop-list" id="shopList"></div>
-
-      <div class="btn-pair">
-        <button type="button" class="secondary-btn" id="openPosterFromShop">📸 晒营业战报</button>
-        <button type="button" class="primary-btn" id="nextDayBtn">🌙 开启下一夜</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 提前翻车 / 最终结算战报弹窗 -->
-  <div class="overlay hidden" id="endOverlay">
-    <div class="modal">
-      <h2 class="modal-title" id="endTitle">黑白无常掀了你的摊子！</h2>
-      <p class="modal-sub" id="endSummary"></p>
-      <div class="poster-wrap">
-        <img id="posterPreview" alt="鬼门关营业战报卡" />
-      </div>
-      <p class="modal-hint">📱 手机长按上方战报图保存发群，附带同款挑战码让朋友来破你纪录！</p>
-      <div class="btn-pair">
-        <button type="button" class="secondary-btn" id="copyChallengeBtn">📋 复制好友挑战战书</button>
-        <button type="button" class="primary-btn" id="restartBtn">🔄 再来一把</button>
-      </div>
-    </div>
-  </div>
-
-  <canvas id="posterCanvas" width="760" height="1040" class="hidden"></canvas>
-  <script src="./app.js"></script>
+  <script type="module" src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
 </body>
 </html>
